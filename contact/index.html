@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact a Shop | AgriSupply</title>
+  <link rel="stylesheet" href="../css/contact.css">
+  <link rel="stylesheet" href="../css/chat.css">
+  <link rel="stylesheet" href="../css/layout.css">
+</head>
+<body data-page="contact">
+  <div id="site-header"></div>
+  <main class="contact-container">
+    <header class="contact-heading">
+      <p class="contact-kicker">FARMER &amp; SHOP SUPPORT</p>
+      <h1>Contact a local shop</h1>
+      <p>Ask about product details, availability, or an order. Include a way for the shop to reach you.</p>
+    </header>
+    <div class="contact-layout">
+      <aside class="contact-info">
+        <span class="contact-icon" aria-hidden="true">✉</span>
+        <h2>Chat with a local shop</h2>
+        <p>Your message is routed to the shop you select. The owner can reply in My Shop, and you can continue the conversation here.</p>
+        <div class="contact-support">
+          <strong>Prototype notice</strong>
+          <p>No central support phone or email is configured. Conversations stay in this browser profile; they are not sent to a server and do not sync across devices.</p>
+        </div>
+      </aside>
+      <form class="contact-form" id="contactForm">
+        <label for="inquiryShop">Send to shop</label>
+        <select id="inquiryShop" required></select>
+        <label for="inquiryName">Your name</label>
+        <input id="inquiryName" type="text" maxlength="100" autocomplete="name" required>
+        <div class="contact-form-row">
+          <div><label for="inquiryEmail">Email (optional)</label><input id="inquiryEmail" type="email" maxlength="160" autocomplete="email"></div>
+          <div><label for="inquiryPhone">Phone (optional)</label><input id="inquiryPhone" type="tel" maxlength="40" autocomplete="tel"></div>
+        </div>
+        <p class="contact-hint">Provide at least one contact method.</p>
+        <label for="inquirySubject">Topic</label>
+        <select id="inquirySubject" required>
+          <option value="Product availability">Product availability</option>
+          <option value="Product information">Product information</option>
+          <option value="Order question">Order question</option>
+          <option value="Other">Other</option>
+        </select>
+        <label for="inquiryMessage">Message</label>
+        <textarea id="inquiryMessage" rows="5" maxlength="1000" required></textarea>
+        <button type="submit" class="contact-submit">Send message</button>
+      </form>
+    </div>
+    <section class="customer-conversations" id="customerConversations" aria-labelledby="customerConversationsTitle" hidden>
+      <div>
+        <p class="contact-kicker">FOLLOW UP WITH A SHOP</p>
+        <h2 id="customerConversationsTitle">Your conversations</h2>
+        <p class="conversation-storage-note">Replies are saved in this browser profile and appear here when you return.</p>
+      </div>
+      <div id="customerConversationList" class="customer-conversation-list"></div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="../js/auth.js"></script>
+  <script src="../js/catalog.js"></script>
+  <script src="../js/shop-data.js"></script>
+  <script src="../js/orders-data.js"></script>
+  <script src="../js/inquiries-data.js"></script>
+  <script src="../js/chat-ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/contact.js"></script>
+  <script src="../js/site-animations.js"></script>
+</body>
+</html>

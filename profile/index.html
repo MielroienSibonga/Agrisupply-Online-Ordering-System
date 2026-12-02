@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | AgriSupply</title>
+  <link rel="stylesheet" href="../css/profile.css">
+  <link rel="stylesheet" href="../css/layout.css">
+</head>
+<body data-page="profile">
+  <div id="site-header"></div>
+
+  <main class="profile-page">
+    <header class="profile-heading">
+      <div>
+        <p class="profile-eyebrow">ACCOUNT CENTER</p>
+        <h1>My Profile</h1>
+        <p>Manage your personal and contact details.</p>
+      </div>
+      <a class="profile-return-link" id="profileReturnLink" href="../home/index.html">Back to home <span aria-hidden="true">→</span></a>
+    </header>
+
+    <section class="profile-banner" aria-label="Profile overview">
+      <div class="profile-identity">
+        <div class="profile-avatar" id="profileAvatar" aria-hidden="true"></div>
+        <div class="profile-identity-copy">
+          <p class="profile-banner-label">YOUR PROFILE</p>
+          <h2 id="profileDisplayName"></h2>
+          <div class="profile-badges">
+            <span class="profile-role" id="profileRole"></span>
+            <span class="profile-active"><span aria-hidden="true"></span> Active account</span>
+          </div>
+        </div>
+      </div>
+      <div class="profile-local-note">
+        <span class="profile-local-icon" aria-hidden="true">✓</span>
+        <div>
+          <strong>Private to this browser</strong>
+          <span>Your profile details stay on this device.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="profile-layout">
+      <section class="profile-card profile-main-card" aria-labelledby="profileFormTitle">
+        <div class="profile-section-heading">
+          <div>
+            <p class="profile-eyebrow">PERSONAL DETAILS</p>
+            <h2 id="profileFormTitle">Contact information</h2>
+          </div>
+          <span class="profile-edit-mark" aria-hidden="true">✎</span>
+        </div>
+        <p class="profile-section-copy">Keep these details current so shops can reach you about orders and delivery.</p>
+
+        <form id="profileForm" class="profile-form">
+          <label class="profile-field" for="profileFullName">
+            <span>Full name</span>
+            <input id="profileFullName" name="fullName" type="text" autocomplete="name" placeholder="Your full name" required>
+          </label>
+          <label class="profile-field" for="profileEmail">
+            <span>Email address</span>
+            <input id="profileEmail" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+          </label>
+          <label class="profile-field" for="profilePhone">
+            <span>Phone number</span>
+            <input id="profilePhone" name="phone" type="tel" autocomplete="tel" placeholder="Your contact number" required>
+          </label>
+          <label class="profile-field" for="profileCity">
+            <span>City or municipality</span>
+            <input id="profileCity" name="city" type="text" autocomplete="address-level2" placeholder="City or municipality" required>
+          </label>
+          <label class="profile-field profile-field-wide" for="profileAddress">
+            <span>Street address</span>
+            <textarea id="profileAddress" name="address" rows="3" autocomplete="street-address" placeholder="House number, street, and barangay" required></textarea>
+          </label>
+
+          <p class="profile-message" id="profileMessage" role="status" aria-live="polite" hidden></p>
+          <div class="profile-form-footer">
+            <span class="profile-save-hint">Changes are saved to this browser.</span>
+            <button class="profile-save" type="submit">Save profile <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="profile-side">
+        <section class="profile-card profile-account-card" aria-labelledby="accountDetailsTitle">
+          <p class="profile-eyebrow">ACCOUNT DETAILS</p>
+          <h2 id="accountDetailsTitle">Sign-in information</h2>
+          <dl class="profile-account-list">
+            <div>
+              <dt>Username</dt>
+              <dd id="profileUsername"></dd>
+            </div>
+            <div>
+              <dt>Account type</dt>
+              <dd id="profileAccountType"></dd>
+            </div>
+          </dl>
+          <p class="profile-security-note"><span aria-hidden="true">i</span>Your username and password aren’t displayed or changed here.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/profile.js"></script>
+  <script src="../js/site-animations.js"></script>
+</body>
+</html>

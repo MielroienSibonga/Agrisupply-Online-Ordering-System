@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Shops | AgriSupply</title>
+  <link rel="stylesheet" href="../css/shops.css">
+  <link rel="stylesheet" href="../css/layout.css">
+</head>
+<body data-page="shops">
+  <div id="site-header"></div>
+  <main class="shops-container">
+    <header class="shops-heading">
+      <p class="shops-kicker">GROW LOCAL</p>
+      <h1 id="shopsTitle">Meet local farm shops</h1>
+      <p id="shopsSubtitle">Browse neighborhood suppliers and discover the products they have listed.</p>
+    </header>
+    <a class="shops-back" id="shopsBack" href="./index.html" hidden>← All shops</a>
+    <div class="shop-toolbar" id="shopToolbar">
+      <p id="shopCount">Local farm shops</p>
+      <label class="shop-search">
+        <span aria-hidden="true">⌕</span>
+        <input id="shopSearch" type="search" placeholder="Search shops, locations, or products" aria-label="Search shops, locations, or products">
+      </label>
+    </div>
+    <section class="shop-directory" id="shopDirectory" aria-label="Local shops"></section>
+    <p class="shop-empty shop-search-empty" id="shopSearchEmpty" hidden>No shops match your search. Try another name or location.</p>
+  </main>
+  <div id="site-footer"></div>
+  <script src="../js/auth.js"></script>
+  <script src="../js/catalog.js"></script>
+  <script src="../js/shop-data.js"></script>
+  <script src="../js/orders-data.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/shops.js"></script>
+  <script src="../js/site-animations.js"></script>
+</body>
+</html>

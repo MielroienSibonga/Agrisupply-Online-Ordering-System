@@ -1,0 +1,109 @@
+.conversation-thread {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #e4e6df;
+  border-radius: 12px;
+  background: #fbfcfa;
+}
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 280px;
+  overflow: auto;
+  padding: 2px 2px 12px;
+  overscroll-behavior: contain;
+}
+.chat-message {
+  width: fit-content;
+  max-width: min(88%, 560px);
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(20, 40, 20, .08);
+  overflow-wrap: anywhere;
+}
+.chat-message.incoming { align-self: flex-start; }
+.chat-message.mine {
+  align-self: flex-end;
+  background: #e9f4e4;
+}
+.chat-message.system {
+  align-self: center;
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid #e9e3ce;
+  background: #f8f5e9;
+  text-align: center;
+}
+.chat-message strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #315a2f;
+  font-size: 12px;
+}
+.chat-message p {
+  margin: 0;
+  color: #3f453e;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+.chat-message time {
+  display: block;
+  margin-top: 6px;
+  color: #73786f;
+  font-size: 10px;
+}
+.chat-empty {
+  margin: 0;
+  padding: 18px 8px;
+  color: #697267;
+  font-size: 13px;
+  text-align: center;
+}
+.chat-reply-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #e4e6df;
+}
+.chat-reply-form textarea {
+  width: 100%;
+  min-height: 44px;
+  max-height: 120px;
+  resize: vertical;
+  padding: 10px 12px;
+  border: 1px solid #d8ddd2;
+  border-radius: 8px;
+  background: #fff;
+  color: #333;
+  font: inherit;
+  font-size: 14px;
+}
+.chat-reply-form button {
+  min-width: 76px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #1b5e20;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+.chat-reply-form button:hover { background: #144a18; }
+.chat-storage-note {
+  margin: 10px 0 0;
+  color: #697267;
+  font-size: 11px;
+  line-height: 1.45;
+}
+@media (max-width: 480px) {
+  .conversation-thread { padding: 12px; }
+  .chat-reply-form { grid-template-columns: 1fr; }
+  .chat-reply-form button { justify-self: end; }
+}

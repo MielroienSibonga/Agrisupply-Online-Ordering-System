@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Shop | AgriSupply</title>
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/chat.css">
+  <link rel="stylesheet" href="../css/layout.css">
+</head>
+<body data-page="store">
+  <div id="site-header"></div>
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">SHOP OWNER</p>
+        <h1 id="shopPageTitle">Your shop</h1>
+        <p class="subtitle">Manage your inventory and keep customer orders moving.</p>
+      </div>
+      <div class="store-head-actions">
+        <a href="../shops/index.html" class="store-public-link" id="viewPublicShopLink">View public shop ↗</a>
+        <button type="button" class="export-btn" id="manageProductsBtn">Manage Products</button>
+      </div>
+    </div>
+    <section class="shop-dashboard" id="shopDashboard">
+      <article class="dashboard-panel">
+        <p class="pro-kicker">Completed revenue</p>
+        <strong id="shopRevenue">₱0.00</strong>
+        <span id="shopSalesLabel">0 completed sales</span>
+      </article>
+      <article class="dashboard-panel inventory-panel">
+        <p class="pro-kicker">Inventory snapshot</p>
+        <div class="inventory-metrics">
+          <div><strong id="shopProductCount">0</strong><span>Products</span></div>
+          <div><strong id="shopLowStockCount">0</strong><span>Stock alerts</span></div>
+        </div>
+        <p class="inventory-alert-summary" id="inventoryAlertSummary"></p>
+        <ul class="inventory-alert-list" id="inventoryAlertList"></ul>
+        <button type="button" class="inventory-manage-link" id="inventoryManageLink">Review inventory →</button>
+      </article>
+      <article class="dashboard-panel chart-panel">
+        <div class="chart-head"><strong>Order activity</strong><span>Last 7 orders</span></div>
+        <div class="mini-chart" id="shopChart"></div>
+      </article>
+    </section>
+    <section class="sales-ledger" aria-labelledby="ledgerTitle">
+      <div class="ledger-heading">
+        <div>
+          <p class="pro-kicker">SALES &amp; PLANNING</p>
+          <h2 id="ledgerTitle">Sales ledger</h2>
+        </div>
+        <label class="ledger-range">Period
+          <select id="ledgerPeriod">
+            <option value="daily">Today</option>
+            <option value="weekly">Past 7 days</option>
+            <option value="seasonal">Past 90 days</option>
+          </select>
+        </label>
+      </div>
+      <div class="ledger-summary">
+        <article><span>Completed sales</span><strong id="ledgerRevenue">₱0.00</strong></article>
+        <article><span>Delivered orders</span><strong id="ledgerOrderCount">0</strong></article>
+        <article class="ledger-forecast"><span>Estimated next 30 days</span><strong id="ledgerForecast">—</strong></article>
+      </div>
+      <p class="ledger-note" id="ledgerForecastNote">Demo estimate based on recorded completed orders, not market data.</p>
+      <div class="ledger-table" role="table" aria-label="Completed sales">
+        <div class="ledger-row ledger-row-head" role="row">
+          <span role="columnheader">Date</span><span role="columnheader">Order</span>
+          <span role="columnheader">Items</span><span role="columnheader">Revenue</span>
+        </div>
+        <div id="salesLedgerRows" role="rowgroup"></div>
+      </div>
+      <p class="ledger-footnote">Only delivered orders are included. No third-party marketplace fee is deducted in this prototype.</p>
+    </section>
+
+    <section class="inquiry-inbox" aria-labelledby="inquiryInboxTitle">
+      <div class="ledger-heading">
+        <div>
+          <p class="pro-kicker">CUSTOMER MESSAGES</p>
+          <h2 id="inquiryInboxTitle">Customer conversations</h2>
+        </div>
+        <a class="store-public-link" href="../contact/index.html">Open contact page ↗</a>
+      </div>
+      <p class="inquiry-inbox-note">Reply to customer inquiries here. Messages stay in this browser profile and do not sync across devices.</p>
+      <div id="shopInquiryList" class="shop-inquiry-list"></div>
+    </section>
+    <section class="stats" id="stats">
+      <button class="stat" data-status="All" type="button"><strong>0</strong><span>All orders</span></button>
+      <button class="stat active" data-status="Pending" type="button"><strong>0</strong><span>Pending</span></button>
+      <button class="stat" data-status="Approved" type="button"><strong>0</strong><span>Approved</span></button>
+      <button class="stat" data-status="Ready for Pickup" type="button"><strong>0</strong><span>Ready for pickup / delivery</span></button>
+      <button class="stat" data-status="Delivered" type="button"><strong>0</strong><span>Completed</span></button>
+    </section>
+    <p id="updateNotice" class="update-notice" role="status" hidden></p>
+    <div class="list-head">
+      <div>
+        <p class="pro-kicker">ORDER MANAGEMENT</p>
+        <h2 id="listTitle">Pending Orders</h2>
+      </div>
+      <div class="search-box">
+        <span>🔎</span>
+        <input type="text" id="searchInput" placeholder="Search orders or customers">
+      </div>
+    </div>
+    <div class="table">
+      <div class="row head">
+        <span>Order ID</span><span>Customer</span><span>Items</span><span>Total</span><span>Status</span><span>Action</span>
+      </div>
+      <div id="orderRows"></div>
+    </div>
+  </main>
+
+  <dialog id="productManagerDialog" class="pro-dialog product-manager-dialog">
+    <div class="pro-card manager-card">
+      <div class="manager-head">
+        <div><p class="pro-kicker">Inventory</p><h2>Manage Products</h2></div>
+        <button type="button" class="pro-cancel" id="closeProductManager">Close</button>
+      </div>
+      <button type="button" class="pro-confirm" id="addProductBtn">+ Add Product</button>
+      <div id="storeProductList" class="store-product-list"></div>
+    </div>
+  </dialog>
+
+  <dialog id="productEditorDialog" class="pro-dialog">
+    <form id="productEditorForm" class="pro-card">
+      <p class="pro-kicker">Product details</p>
+      <h2 id="productEditorTitle">Add Product</h2>
+      <input type="hidden" id="editorOriginalName">
+      <div class="editor-grid">
+        <label>Product name<input type="text" id="editorName" required></label>
+        <label>Category
+          <select id="editorCategory" required>
+            <option>Seeds</option><option>Fertilizers</option><option>Pesticides</option><option>Farm Tools</option>
+          </select>
+        </label>
+        <label>Price (₱)<input type="number" id="editorPrice" min="0.01" step="0.01" required></label>
+        <label>Unit<input type="text" id="editorUnit" placeholder="pack, kg, unit" required></label>
+        <label>Stock<input type="number" id="editorStock" min="0" step="1" required></label>
+        <label>Low-stock alert at<input type="number" id="editorThreshold" min="0" step="1" value="10" required></label>
+        <label>Expiration date (if applicable)<input type="date" id="editorExpiration"></label>
+        <label>Icon
+          <select id="editorIcon">
+            <option value="🌱">🌱 Seedling</option><option value="🌽">🌽 Corn</option><option value="🥬">🥬 Leafy</option>
+            <option value="🧪">🧪 Fertilizer</option><option value="🐛">🐛 Pest control</option><option value="🔧">🔧 Tools</option>
+          </select>
+        </label>
+        <label>Description<textarea id="editorDescription" rows="3" maxlength="400"></textarea></label>
+        <label>Active ingredients / formulation<textarea id="editorIngredients" rows="3" maxlength="300"></textarea></label>
+        <label>Dosage and usage guide<textarea id="editorUsage" rows="3" maxlength="500"></textarea></label>
+      </div>
+      <div class="pro-actions">
+        <button type="button" class="pro-cancel" id="cancelProductEditor">Cancel</button>
+        <button type="submit" class="pro-confirm">Save Product</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="updateDialog" class="pro-dialog">
+    <form method="dialog" class="pro-card">
+      <p class="pro-kicker">Confirm shop update</p>
+      <h2 id="updateTitle">Update this order?</h2>
+      <p class="pro-lead" id="updateLead">Nothing changes until you confirm.</p>
+      <div class="pro-change">
+        <span id="updateFrom" class="pro-pill"></span>
+        <span class="pro-arrow" aria-hidden="true">→</span>
+        <span id="updateTo" class="pro-pill next"></span>
+      </div>
+      <dl class="pro-details">
+        <div><dt>Order</dt><dd id="updateOrderId"></dd></div>
+        <div><dt>Customer</dt><dd id="updateCustomer"></dd></div>
+        <div><dt>Product</dt><dd id="updateItems"></dd></div>
+        <div><dt>Shop</dt><dd id="updateShop"></dd></div>
+        <div><dt>Fulfillment</dt><dd id="updateType"></dd></div>
+        <div><dt>Requested date</dt><dd id="updateScheduled"></dd></div>
+        <div><dt>Total</dt><dd id="updateTotal"></dd></div>
+      </dl>
+      <div class="pro-callout">
+        <p class="pro-kicker">Message the customer will see</p>
+        <p id="updateCustomerNote"></p>
+      </div>
+      <div class="pro-actions">
+        <button type="button" class="pro-cancel" id="cancelUpdate">Cancel</button>
+        <button type="button" class="pro-confirm" id="confirmUpdate">Confirm update</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="orderChatDialog" class="pro-dialog">
+    <div class="pro-card order-chat-card">
+      <div class="manager-head">
+        <div>
+          <p class="pro-kicker">ORDER &amp; DELIVERY</p>
+          <h2 id="orderChatTitle">Conversation</h2>
+        </div>
+        <button type="button" class="pro-cancel" id="closeOrderChat">Close</button>
+      </div>
+      <p class="order-chat-summary" id="orderChatSummary"></p>
+      <div id="orderChatMessages" class="conversation-thread"></div>
+      <p class="chat-storage-note">This conversation is stored in this browser profile only.</p>
+    </div>
+  </dialog>
+
+  <div id="site-footer"></div>
+  <script src="../js/auth.js"></script>
+  <script src="../js/inquiries-data.js"></script>
+  <script src="../js/orders-data.js"></script>
+  <script src="../js/catalog.js"></script>
+  <script src="../js/chat-ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/site-animations.js"></script>
+</body>
+</html>

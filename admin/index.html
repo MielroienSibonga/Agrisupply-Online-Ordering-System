@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | AgriSupply</title>
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/layout.css">
+</head>
+<body data-page="admin">
+  <div id="site-header"></div>
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">PLATFORM ADMIN</p>
+        <h1>Operations desk</h1>
+        <p class="subtitle">Watch every shop, customer, and stock level. Shop owners update their own orders. You do not approve or complete them.</p>
+      </div>
+      <button class="export-btn" id="exportBtn" type="button">Export report</button>
+    </div>
+
+    <section class="stats" id="overview"></section>
+
+    <section class="desk-block">
+      <h2>Shops to oversee</h2>
+      <p class="desk-help">Check which shops have products posted and which still have orders waiting.</p>
+      <div id="shopList" class="desk-list"></div>
+    </section>
+
+    <section class="desk-block">
+      <h2>Registered customers</h2>
+      <p class="desk-help">See who can place orders and how many orders each customer has.</p>
+      <div id="customerList" class="desk-list"></div>
+    </section>
+
+    <section class="desk-block">
+      <h2>Inventory alerts across shops</h2>
+      <p class="desk-help">Products at or below their shop-set threshold or past their expiration date. Ask the shop owner to review them.</p>
+      <div id="stockList" class="desk-list"></div>
+    </section>
+
+    <section class="desk-block">
+      <h2>All orders</h2>
+      <p class="desk-help">Open a record to review it. Status changes stay with the shop that posted the product.</p>
+      <div id="orderList" class="desk-list"></div>
+    </section>
+  </main>
+
+  <dialog id="detailDialog" class="pro-dialog">
+    <form method="dialog" class="pro-card">
+      <p class="pro-kicker">Order record</p>
+      <h2 id="detailTitle">Order</h2>
+      <p class="pro-lead">This is a read-only view. The shop owner moves the status.</p>
+      <dl class="pro-details" id="detailFields"></dl>
+      <div class="pro-actions">
+        <button type="button" class="pro-confirm" id="closeDetail">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="exportDialog" class="pro-dialog">
+    <form method="dialog" class="pro-card">
+      <p class="pro-kicker">Admin report</p>
+      <h2>Export the operations report?</h2>
+      <p class="pro-lead">The file includes every order, its shop, customer, product, total, and current status. It does not change any order.</p>
+      <div class="pro-actions">
+        <button type="button" class="pro-cancel" id="cancelExport">Cancel</button>
+        <button type="button" class="pro-confirm" id="confirmExport">Download report</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="site-footer"></div>
+  <script src="../js/auth.js"></script>
+  <script src="../js/catalog.js"></script>
+  <script src="../js/orders-data.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/site-animations.js"></script>
+</body>
+</html>

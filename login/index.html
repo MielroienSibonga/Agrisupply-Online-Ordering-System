@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- This line makes the page fit mobile screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriSupply - Log In</title>
+
+
+  <!-- Link to the CSS file -->
+  <link rel="stylesheet" href="../css/login.css">
+  <link rel="stylesheet" href="../css/layout.css">
+</head>
+<body data-page="login">
+
+  <div id="site-header"></div>
+
+  <div class="page">
+
+    <!-- LEFT SIDE (hero image) -->
+    <section class="hero">
+      <a href="../home/index.html" class="logo-link" aria-label="Return to homepage">
+        <img src="../images/logo-cropped.jpg" alt="AgriSupply logo" class="logo">
+      </a>
+
+      <div class="hero-text">
+        <h1>Connecting farmers with the supplies they need.</h1>
+        <ul class="features">
+          <li><span>🌱</span> Browse agricultural products</li>
+          <li><span>📦</span> Check current listed stock availability</li>
+          <li><span>🚚</span> Order for pickup or local delivery</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- RIGHT SIDE (form) -->
+    <section class="form-side">
+      <div class="form-box">
+
+        <!-- Log In / Register tabs -->
+        <div class="tabs">
+          <button class="tab active" id="loginTab">Log In</button>
+          <button class="tab" id="registerTab">Register</button>
+        </div>
+
+        <h2 id="formTitle">Welcome back</h2>
+        <p class="subtitle" id="formSubtitle">Sign in to your AgriSupply account.</p>
+        <p id="loginMessage" class="form-error" role="alert" aria-live="assertive" hidden></p>
+
+        <form id="loginForm">
+          <label>Account Type</label>
+          <div class="account-types">
+            <button type="button" class="type-btn active" data-type="customer">
+              <span>🧑‍🌾</span> Customer
+            </button>
+            <button type="button" class="type-btn" data-type="owner">
+              <span>🏪</span> Shop Owner
+            </button>
+            <button type="button" class="type-btn" data-type="admin">
+              <span>🛠️</span> Admin
+            </button>
+          </div>
+
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Username or email" required>
+
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="password" placeholder="Enter your password" required>
+            <button type="button" id="togglePassword" class="eye" aria-label="Show password">👁</button>
+          </div>
+
+          <div class="options">
+            <label class="remember">
+              <input type="checkbox" id="remember"> Remember me
+            </label>
+            <a href="#" class="link">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="sign-in" id="submitButton">Sign In</button>
+        </form>
+
+        <div class="practice-accounts" style="display: block;">
+          <p> Sample accounts</p>
+          <ul>
+            <li>Customer: <strong>carmena</strong> / farm123</li>
+            <li>Customer: <strong>dhaniela</strong> / farm123</li>
+            <li>Shop Owner: <strong>miel</strong> / shop123</li>
+            <li>Shop Owner: <strong>laurence</strong> / shop123</li>
+            <li>Admin: <strong>admin@gmail.com</strong> / admin123</li>
+          </ul>
+        </div>
+
+        <p class="create" id="accountPrompt">New to AgriSupply? <a href="#" class="link" id="accountAction">Create an account</a></p>
+      </div>
+    </section>
+
+  </div>
+
+  <dialog id="registrationPrompt" class="registration-prompt" aria-labelledby="registrationPromptTitle">
+    <div class="prompt-box">
+      <h2 id="registrationPromptTitle">Create an account?</h2>
+      <p>Would you like to continue to the account registration page?</p>
+      <div class="prompt-actions">
+        <button type="button" class="prompt-cancel" id="cancelRegistration">Cancel</button>
+        <button type="button" class="prompt-continue" id="confirmRegistration">Continue</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/orders-data.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/login.js"></script>
+  <script src="../js/site-animations.js"></script>
+</body>
+</html>

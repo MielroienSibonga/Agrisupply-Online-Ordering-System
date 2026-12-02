@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders | AgriSupply</title>
+  <link rel="stylesheet" href="../css/orders.css">
+  <link rel="stylesheet" href="../css/chat.css">
+  <link rel="stylesheet" href="../css/layout.css">
+</head>
+<body data-page="orders">
+
+  <div id="site-header"></div>
+
+  <!-- MAIN -->
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">YOUR PURCHASES</p>
+        <h1>My Orders</h1>
+        <p class="subtitle">Track every order from request to delivery or pickup.</p>
+      </div>
+      <a href="../products/index.html" class="browse-btn">Browse Products <span>→</span></a>
+    </div>
+
+    <section class="order-overview" aria-label="Order overview">
+      <div class="order-stat">
+        <span class="order-stat-label">All orders</span>
+        <strong id="orderCountAll">0</strong>
+        <span class="order-stat-caption">Purchases</span>
+      </div>
+      <div class="order-stat">
+        <span class="order-stat-label">Awaiting approval</span>
+        <strong id="orderCountPending">0</strong>
+        <span class="order-stat-caption">Pending with shop</span>
+      </div>
+      <div class="order-stat">
+        <span class="order-stat-label">In progress</span>
+        <strong id="orderCountProgress">0</strong>
+        <span class="order-stat-caption">Being prepared or fulfilled</span>
+      </div>
+      <div class="order-stat">
+        <span class="order-stat-label">Completed</span>
+        <strong id="orderCountCompleted">0</strong>
+        <span class="order-stat-caption">Delivered orders</span>
+      </div>
+    </section>
+
+    <div class="filters" id="filters">
+      <button class="chip active" data-status="All">All Orders</button>
+      <button class="chip" data-status="Pending">Pending</button>
+      <button class="chip" data-status="Ready for Pickup">Ready for pickup / delivery</button>
+      <button class="chip" data-status="Delivered">Delivered</button>
+    </div>
+
+    <!-- Orders are added here by js/orders.js -->
+    <section id="orderList"></section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <dialog id="orderDetailDialog" class="order-detail-dialog">
+    <div class="order-detail-card">
+      <button type="button" id="closeOrderDetail" class="order-detail-close" aria-label="Close">×</button>
+      <p class="dialog-kicker">Order details</p>
+      <h2 id="orderDetailId"></h2>
+      <dl class="order-detail-fields" id="orderDetailFields"></dl>
+      <button type="button" id="doneOrderDetail" class="browse-btn">Done</button>
+    </div>
+  </dialog>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/catalog.js"></script>
+  <script src="../js/orders-data.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/chat-ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/orders.js"></script>
+  <script src="../js/site-animations.js"></script>
+</body>
+</html>

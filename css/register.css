@@ -1,0 +1,83 @@
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.registration-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+
+.form-field {
+  margin-bottom: 16px;
+}
+
+.registration-form input,
+.registration-form select,
+.registration-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: white;
+  color: var(--text);
+  margin-bottom: 0;
+}
+
+.registration-form textarea {
+  resize: vertical;
+}
+
+.registration-form input:focus,
+.registration-form select:focus,
+.registration-form textarea:focus {
+  outline: 2px solid var(--button-green);
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.message-dialog {
+  width: min(90vw, 440px);
+  max-width: none;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+}
+
+.message-dialog::backdrop {
+  background: rgba(25, 40, 25, 0.6);
+}
+
+.message-box {
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+  text-align: center;
+}
+
+.message-box h2 {
+  margin-bottom: 12px;
+}
+
+.message-box p {
+  color: var(--gray);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.message-close {
+  padding: 14px;
+}
+
+@media (max-width: 800px) {
+  .registration-form {
+    grid-template-columns: 1fr;
+  }
+}

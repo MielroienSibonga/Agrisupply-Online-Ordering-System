@@ -1,0 +1,322 @@
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+} 
+:root { 
+  --dark-green: #165012; 
+  --button-green: #1e6b1e; 
+  --light-green: #d4edc9; 
+  --cream: #f8f5ee; 
+  --text: #2a3a2a; 
+  --gray: #6b6b6b; 
+  --border: #d6d3cb; 
+} 
+body { 
+  font-family: "Inter", Arial, sans-serif; 
+  font-size: 16px;
+  background: var(--cream); 
+  color: var(--text); 
+} 
+.page { 
+  display: flex; 
+  min-height: 100vh; 
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+} 
+.hero { 
+  width: 47%; 
+  background: url("../images/hero-bg.jpg") center / cover no-repeat; 
+  color: white; 
+  padding: 90px 6%; 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: space-between; 
+} 
+.logo { 
+  width: 240px; 
+  max-width: 80%; 
+  height: auto; 
+  display: block; 
+  align-self: center; 
+  border-radius: 8px; 
+} 
+.logo-link { 
+  align-self: center; 
+} 
+.hero h1 { 
+  font-family: "Lora", Georgia, serif; 
+  font-size: 40px; 
+  line-height: 1.2; 
+  margin-bottom: 30px; 
+} 
+.features { 
+  list-style: none; 
+} 
+.features li { 
+  font-size: 16px; 
+  margin-bottom: 16px; 
+  display: flex; 
+  align-items: center; 
+  gap: 14px; 
+} 
+.features span { 
+  font-size: 1.5rem; 
+} 
+.form-side { 
+  width: 53%; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  padding: 40px 4% 40px 6%; 
+} 
+.form-box { 
+  width: 100%; 
+  max-width: 750px; 
+} 
+.tabs { 
+  display: flex; 
+  background: #efebe1; 
+  padding: 6px; 
+  border-radius: 10px; 
+  margin-bottom: 40px; 
+} 
+.tab { 
+  flex: 1; 
+  padding: 14px; 
+  border: none; 
+  background: transparent; 
+  font-size: 1rem; 
+  color: var(--gray); 
+  border-radius: 8px; 
+  cursor: pointer; 
+} 
+.tab.active { 
+  background: white; 
+  color: black; 
+} 
+h2 { 
+  font-family: "Lora", Georgia, serif; 
+  font-size: 32px; 
+  margin-bottom: 10px; 
+} 
+.subtitle { 
+  color: var(--gray); 
+  font-size: 18px;
+  margin-bottom: 30px; 
+} 
+label { 
+  display: block; 
+  font-size: 0.95rem; 
+  font-weight: 600; 
+  color: var(--gray); 
+  margin-bottom: 8px; 
+} 
+.account-types { 
+  display: flex; 
+  flex-wrap: wrap;
+  gap: 16px; 
+  margin-bottom: 28px; 
+} 
+.type-btn { 
+  flex: 1 1 140px; 
+  padding: 18px 10px; 
+  background: white; 
+  border: 1px solid var(--border); 
+  border-radius: 6px; 
+  font-size: 1rem; 
+  color: var(--gray); 
+  cursor: pointer; 
+} 
+.type-btn.active { 
+  background: var(--light-green); 
+  border-color: var(--button-green); 
+  color: var(--button-green); 
+} 
+input[type="text"], 
+input[type="password"] { 
+  width: 100%; 
+  padding: 20px 18px; 
+  font-size: 1rem; 
+  border: 1px solid var(--border); 
+  border-radius: 6px; 
+  background: white; 
+  margin-bottom: 24px; 
+} 
+input:focus { 
+  outline: 2px solid var(--button-green); 
+} 
+.password-wrap { 
+  position: relative; 
+} 
+.eye { 
+  position: absolute; 
+  right: 16px; 
+  top: 18px; 
+  background: none; 
+  border: none; 
+  font-size: 1.2rem; 
+  cursor: pointer; 
+} 
+.options { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 28px; 
+} 
+.remember { 
+  display: flex; 
+  align-items: center; 
+  gap: 10px; 
+  font-weight: 400; 
+  margin: 0; 
+} 
+.link { 
+  color: var(--button-green); 
+  font-weight: 600; 
+  text-decoration: none; 
+} 
+.practice-accounts {
+  margin-top: 22px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  color: var(--text);
+}
+.practice-accounts p {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.practice-accounts ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.practice-accounts li {
+  margin-bottom: 4px;
+}
+.form-error {
+  color: #9b2c2c;
+  background: #fdecec;
+  border: 1px solid #efcaca;
+  border-left: 4px solid #b83b31;
+  border-radius: 8px;
+  padding: 13px 14px;
+  margin: -14px 0 24px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.form-error.form-success {
+  color: #1b6b1b;
+  background: #e7f6e7;
+  border-color: #bdddbd;
+  border-left-color: #26833a;
+}
+.sign-in { 
+  width: 100%; 
+  padding: 20px; 
+  background: var(--button-green); 
+  color: white; 
+  font-size: 18px; 
+  border: none; 
+  border-radius: 6px; 
+  cursor: pointer; 
+} 
+.sign-in:hover { 
+  background: var(--dark-green); 
+} 
+.create { 
+  text-align: center; 
+  color: var(--gray); 
+  margin-top: 28px; 
+  font-size: 0.95rem; 
+} 
+.registration-prompt {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  width: min(90vw, 440px);
+  max-height: 90vh;
+  max-width: none;
+  overflow: auto;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+}
+.registration-prompt::backdrop {
+  background: rgba(25, 40, 25, 0.6);
+}
+.prompt-box {
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+  text-align: center;
+}
+.prompt-box h2 {
+  margin-bottom: 12px;
+}
+.prompt-box p {
+  color: var(--gray);
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+.prompt-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.prompt-actions button {
+  min-width: 120px;
+  padding: 14px 18px;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+}
+.prompt-cancel {
+  color: var(--button-green);
+  background: white;
+  border: 1px solid var(--button-green);
+}
+.prompt-continue {
+  color: white;
+  background: var(--button-green);
+  border: 1px solid var(--button-green);
+}
+.prompt-continue:hover {
+  background: var(--dark-green);
+}
+@media (max-width: 800px) { 
+  .page { 
+    flex-direction: column; 
+  } 
+  .hero, 
+  .form-side { 
+    width: 100%; 
+  } 
+  .hero { 
+    padding: 40px 24px; 
+    gap: 30px; 
+  } 
+  .logo { 
+    width: 180px; 
+  } 
+  .hero h1 { 
+    font-size: 32px; 
+    margin-bottom: 20px; 
+  } 
+  .form-side { 
+    padding: 30px 24px 40px; 
+  } 
+  h2 { 
+    font-size: 32px; 
+  } 
+} 

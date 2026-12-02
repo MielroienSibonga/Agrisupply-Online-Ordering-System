@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- This line makes the page fit on mobile phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriSupply Online Ordering System</title>
+
+  <!-- Link to the CSS file -->
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/layout.css">
+</head>
+<body data-page="home">
+
+  <div id="site-header"></div>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero">
+    <div class="hero-text">
+      <span class="badge">Made for local growers</span>
+      <h1>Everything your farm needs, all in one place.</h1>
+      <p>Quality agricultural supplies, current listed stock, and convenient ordering for farms.</p>
+
+      <div class="buttons">
+        <a href="../products/index.html" class="btn btn-green">Browse Products &nbsp;&rarr;</a>
+        <a href="../orders/index.html" class="btn btn-white protected-link">Track My Orders</a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="../images/farmer.jpg" alt="Farmer using a laptop in a greenhouse">
+    </div>
+  </section>
+
+  <!-- ========== STATS ========== -->
+  <section class="stats">
+    <div class="stat"><h2 id="homeProductCount">—</h2><p>Listed supplies</p></div>
+    <div class="stat"><h2 id="homeShopCount">—</h2><p>Local shops</p></div>
+    <div class="stat"><h2>0%</h2><p>Marketplace fees in this demo</p></div>
+    <div class="stat"><h2 id="homeCategoryCount">—</h2><p>Supply categories</p></div>
+  </section>
+
+  <main>
+    <section class="home-section category-section" aria-labelledby="category-title">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Find what you need</span>
+          <h2 id="category-title">Shop by category</h2>
+        </div>
+        <a class="section-link" href="../products/index.html">Explore all products <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="category-grid">
+        <a class="category-card" href="../products/index.html?category=Seeds">
+          <span class="category-icon" aria-hidden="true">🌱</span>
+          <span><strong>Seeds</strong><small>Start your next growing season</small></span>
+          <span class="category-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="category-card" href="../products/index.html?category=Fertilizers">
+          <span class="category-icon" aria-hidden="true">🧪</span>
+          <span><strong>Fertilizers</strong><small>Support healthy crop growth</small></span>
+          <span class="category-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="category-card" href="../products/index.html?category=Pesticides">
+          <span class="category-icon" aria-hidden="true">🛡️</span>
+          <span><strong>Crop protection</strong><small>Find supplies for plant care</small></span>
+          <span class="category-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="category-card" href="../products/index.html?category=Farm%20Tools">
+          <span class="category-icon" aria-hidden="true">🧰</span>
+          <span><strong>Farm tools</strong><small>Get equipped for everyday work</small></span>
+          <span class="category-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="home-section benefits-section" aria-labelledby="benefits-title">
+      <div class="section-heading centered-heading">
+        <span class="section-kicker">Made for local agriculture</span>
+        <h2 id="benefits-title">A simpler way to source farm supplies</h2>
+        <p>Find products from local shops and keep your orders organized in one place.</p>
+      </div>
+      <div class="benefit-grid">
+        <article class="benefit-card">
+          <span class="benefit-icon" aria-hidden="true">📍</span>
+          <h3>Shop local</h3>
+          <p>Discover agricultural supplies offered by shops in your community.</p>
+        </article>
+        <article class="benefit-card">
+          <span class="benefit-icon" aria-hidden="true">📦</span>
+          <h3>Know what's available</h3>
+          <p>Check listed prices and stock information before placing an order.</p>
+        </article>
+        <article class="benefit-card">
+          <span class="benefit-icon" aria-hidden="true">🔔</span>
+          <h3>Follow every order</h3>
+          <p>See order progress from shop approval through pickup or delivery.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="home-section steps-section" aria-labelledby="steps-title">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Getting started</span>
+          <h2 id="steps-title">From browse to order in three steps</h2>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-number">01</span>
+          <h3>Browse supplies</h3>
+          <p>Explore products and compare prices, stock, and local shops.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">02</span>
+          <h3>Place your order</h3>
+          <p>Add the items you need, then choose pickup or local delivery.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">03</span>
+          <h3>Track its progress</h3>
+          <p>Visit My Orders to follow updates from the shop.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="seller-banner">
+      <div>
+        <span class="section-kicker">For agricultural shops</span>
+        <h2>Bring your shop closer to local growers.</h2>
+        <p>List your supplies, manage inventory, and keep incoming orders organized.</p>
+      </div>
+      <a class="btn btn-white" href="../register/index.html">Join as a shop owner <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <span class="section-kicker">About AgriSupply</span>
+      <h2 id="about-title">Supporting farms, one order at a time.</h2>
+      <p>AgriSupply connects growers with dependable agricultural supplies from local shops. Customers can browse products and track orders, while shop owners can manage inventory and incoming requests.</p>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/catalog.js"></script>
+  <script src="../js/shop-data.js"></script>
+  <script src="../js/orders-data.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/home-stats.js"></script>
+  <script src="../js/home-animations.js"></script>
+  <script src="../js/site-animations.js"></script>
+</body>
+</html>
